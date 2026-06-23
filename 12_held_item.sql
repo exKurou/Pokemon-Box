@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS Held_Item (
+    id_Item INT AUTO_INCREMENT PRIMARY KEY,
+    nome_Item VARCHAR(45) NOT NULL,
+    descricao_Item TEXT
+);
