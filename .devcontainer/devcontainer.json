@@ -1,0 +1,15 @@
+{
+  "name": "Projeto BD Pokemon",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postCreateCommand": "sudo rm -f /etc/apt/sources.list.d/yarn.list && sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y mysql-server",
+  "postStartCommand": "sudo service mysql start",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-mysql",
+        "cweijan.vscode-mysql-client2"
+      ]
+    }
+  }
+}
