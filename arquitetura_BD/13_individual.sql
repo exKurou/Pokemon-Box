@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS Pokemon (
+CREATE TABLE IF NOT EXISTS individual (
     idPokemon INT AUTO_INCREMENT PRIMARY KEY,
     apelido VARCHAR(45),
     genero ENUM('M', 'F', 'N') NOT NULL,
@@ -13,6 +13,14 @@ CREATE TABLE IF NOT EXISTS Pokemon (
     iv_Sp_Atk TINYINT NOT NULL,
     iv_Sp_Def TINYINT NOT NULL,
     iv_Spd TINYINT NOT NULL,
+    
+    ev_HP TINYINT NOT NULL,
+    ev_Atk TINYINT NOT NULL,
+    ev_Def TINYINT NOT NULL,
+    ev_Sp_Atk TINYINT NOT NULL,
+    ev_Sp_Def TINYINT NOT NULL,
+    
+    ev_Spd TINYINT NOT NULL,
     Especie_id_Especie INT NOT NULL,
     Natureza_id_Natureza INT NOT NULL,
     Pokeball_id_Pokeball INT NOT NULL,

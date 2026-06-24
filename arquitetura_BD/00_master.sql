@@ -14,5 +14,5 @@ source 09_especie.sql;
 source 10_nature.sql;
 source 11_pokeball.sql;
 source 12_held_item.sql;
-source 13_pokemon.sql;
+source 13_individual.sql;
 source 14_relacionamentos.sql;
