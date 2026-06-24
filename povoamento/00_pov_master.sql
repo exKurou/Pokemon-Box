@@ -1,6 +1,7 @@
 -- Tabelas independentes
 SOURCE 04_categoria_pov.sql;
 SOURCE 05_ability_pov.sql;
+SOURCE 11_pokeball_pov.sql;
 
 -- Tabelas dependentes
 SOURCE 08_moves_pov.sql;
