@@ -16,3 +16,4 @@ source 11_pokeball.sql;
 source 12_held_item.sql;
 source 13_individual.sql;
 source 14_relacionamentos.sql;
+source 15_evolution.sql;
