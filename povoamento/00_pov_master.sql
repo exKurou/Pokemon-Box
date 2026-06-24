@@ -10,3 +10,5 @@ SOURCE 15_evolution_pov.sql;
 
 -- Tabelas de relacionamento N:M
 SOURCE Especie_has_Tipagem_pov.sql;
+SOURCE Especie_has_Egg_Group_pov.sql;
+SOURCE Especie_has_Moves_pov.sql;
