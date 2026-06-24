@@ -28,9 +28,11 @@ CREATE TABLE IF NOT EXISTS individual (
     Natureza_id_Natureza INT NOT NULL, -- determina a natureza do individuo, entre outras coisas, é importante pois a natureza pode aumentar, diminuir ou manter neutro alguns atributos
     Pokeball_id_Pokeball INT NOT NULL, -- determina em qual pokebola o individuo foi capturado
     Held_Item_id_Item INT, -- determina qual item o pokemon está segurando
+    Ability_id_Ability INT NOT NULL, -- determina qual habilidade esse individuo possui entre as habilidades disponíveis da especie
 
     FOREIGN KEY (Especie_id_Especie) REFERENCES Especie(id_Especie),
     FOREIGN KEY (Natureza_id_Natureza) REFERENCES Natureza(id_Natureza),
     FOREIGN KEY (Pokeball_id_Pokeball) REFERENCES Pokeball(id_Pokeball),
     FOREIGN KEY (Held_Item_id_Item) REFERENCES Held_Item(id_Item)
+    FOREIGN KEY (Ability_id_Ability) REFERENCES Ability(id_Ability)
 );
