@@ -287,7 +287,7 @@ INSERT INTO Especie (
 
 -- Linha Evolutiva: Tauros (Inclui Forma de Paldea)
 ('Tauros', 6, 5, 85, 128, 75, 100, 95, 40, 70, 110, 88.4, 1.4),         -- ID 158
-('Tauros-PF', 5, 5, 85, 128, 75, 110, 105, 30, 70, 100, 110.0, 1.4),    -- ID 159
+('Tauros-PF-CB', 5, 5, 85, 128, 75, 110, 105, 30, 70, 100, 110.0, 1.4),    -- ID 159
 
 -- Linha Evolutiva: Magikarp
 ('Magikarp', 1, 3, 86, 129, 20, 10, 55, 15, 20, 80, 10.0, 0.9),         -- ID 160
@@ -308,11 +308,15 @@ INSERT INTO Especie (
 -- Linha Evolutiva: Porygon
 ('Porygon', 10, 2, 93, 137, 65, 60, 70, 85, 75, 40, 36.5, 0.8),         -- ID 168
 
--- Linha Evolutiva: Fósseis (Omanyte e Kabuto)
+-- Linha Evolutiva: Omanyte
 ('Omanyte', 2, 8, 94, 138, 35, 40, 100, 90, 55, 35, 7.5, 0.4),          -- ID 169
 ('Omastar', 2, 8, 94, 139, 70, 60, 125, 115, 70, 55, 35.0, 1.0),        -- ID 170
+
+-- Linha Evolutiva: Fósseis Kabuto
 ('Kabuto', 6, 8, 6, 140, 30, 80, 90, 55, 45, 55, 11.5, 0.5),            -- ID 171
 ('Kabutops', 6, 11, 6, 141, 60, 115, 105, 65, 70, 80, 40.5, 1.3),       -- ID 172
+
+-- Linha Evolutiva: Aerodactyl
 ('Aerodactyl', 7, 12, 95, 142, 80, 105, 65, 60, 75, 130, 59.0, 1.8),    -- ID 173
 
 -- Linha Evolutiva: Snorlax
@@ -334,3 +338,7 @@ INSERT INTO Especie (
 -- Lendários Finais de Kanto
 ('Mewtwo', 7, 11, 101, 150, 106, 110, 90, 154, 90, 130, 122.0, 2.0),    -- ID 184
 ('Mew', 10, 10, 102, 151, 100, 100, 100, 100, 100, 100, 4.0, 0.4);      -- ID 185
+
+-- Outras formas do Tauros de Paldea que faltou
+('Tauros-PF-BB', 5, 5, 85, 128, 75, 110, 105, 30, 70, 100, 115.0, 1.4), -- ID 186
+('Tauros-PF-AB', 5, 5, 85, 128, 75, 110, 105, 30, 70, 100, 110.0, 1.4); -- ID 187
