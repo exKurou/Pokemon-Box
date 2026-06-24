@@ -99,4 +99,3 @@ INSERT INTO Movimentos (nome_Movimentos, categoria_Movimentos, acuracia_Moviment
 ('Quick Attack', 'Physical', 100, 30, 40, 'Always strikes first.', 1),
 ('Rage', 'Physical', 100, 20, 20, 'Raises Attack if hit by target.', 1),
 ('Teleport', 'Status', NULL, 20, NULL, 'Allows user to flee battle.', 10);
-

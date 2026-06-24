@@ -4,13 +4,13 @@ CREATE TABLE IF NOT EXISTS Cor (
 );
 
 INSERT INTO Cor (nome_Cor) VALUES 
-('Red'),
-('Blue'),
-('Yellow'),
-('Green'),
-('Black'),
-('Brown'),
-('Purple'),
-('Gray'),
-('White'),
-('Pink');
+('Red'),    -- ID 1
+('Blue'),   -- ID 2
+('Yellow'), -- ID 3
+('Green'),  -- ID 4
+('Black'),  -- ID 5
+('Brown'),  -- ID 6
+('Purple'), -- ID 7
+('Gray'),   -- ID 8
+('White'),  -- ID 9
+('Pink');   -- ID 10

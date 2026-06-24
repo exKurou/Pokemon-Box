@@ -2,4 +2,3 @@ CREATE TABLE IF NOT EXISTS Categoria (
     id_Categoria INT AUTO_INCREMENT PRIMARY KEY,
     nome_Categoria VARCHAR(45) NOT NULL
 );
-
