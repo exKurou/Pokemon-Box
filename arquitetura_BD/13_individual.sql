@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS individual (
     
     idPokemon INT AUTO_INCREMENT PRIMARY KEY,
 
-    apelido VARCHAR(45), -- O treinador pode apelidar seu pokemon, para que ele possa diferenciar mais facilmente individuos da mesma especie
+    apelido VARCHAR(45), -- O treinador pode apelidar seu pokemon, para que ele possa diferenciar mais facilmente individuos da mesma especie, se optar por não fazer, o nome da especie é exibido como apelido
     genero ENUM('M', 'F', 'N') NOT NULL, -- pokemons podem ser macho, femeas ou neutros (nem toda a especie possui generos)
     pokerus TINYINT(1) DEFAULT 0, -- um vírus que afeta o ganho de EVs (EVs são explicados abaixo)
     nivel TINYINT NOT NULL DEFAULT 1, -- medida da força atual de um Pokémon 
