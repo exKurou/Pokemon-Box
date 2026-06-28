@@ -9,20 +9,20 @@ CREATE TABLE IF NOT EXISTS individual (
     shiny TINYINT(1) DEFAULT 0, -- um Pokemon Shiny é um individuo com uma coloração diferente da usual para sua espécie
 
     -- IVs (Individual Values) são um conjunto imutável de valores numéricos que funcionam como o equivalente aos genes de um Pokémon; são fundamentais para determinar os atributos (*stats*) de um Pokémon, sendo responsáveis ​​pela grande variação nesses atributos entre Pokémon não treinados da mesma espécie
-    iv_HP TINYINT NOT NULL, -- de vida
-    iv_Atk TINYINT NOT NULL, -- de ataque físico
-    iv_Def TINYINT NOT NULL, -- de defesa física
-    iv_Sp_Atk TINYINT NOT NULL, -- de ataque "magico"
-    iv_Sp_Def TINYINT NOT NULL, -- de defesa "magica"
-    iv_Spd TINYINT NOT NULL, -- de velocidade
+    iv_HP INT NOT NULL, -- de vida
+    iv_Atk INT NOT NULL, -- de ataque físico
+    iv_Def INT NOT NULL, -- de defesa física
+    iv_Sp_Atk INT NOT NULL, -- de ataque "magico"
+    iv_Sp_Def INT NOT NULL, -- de defesa "magica"
+    iv_Spd INT NOT NULL, -- de velocidade
     
     -- EVs (Effort Values) são um conjunto mutável de valores que contribuem para os atributos (*stats*) de um Pokémon individual nos jogos das séries principal e secundária de Pokémon. Eles são obtidos principalmente ao derrotar Pokémon em batalha, dependendo de qual Pokémon foi derrotado
-    ev_HP TINYINT NOT NULL, -- de vida
-    ev_Atk TINYINT NOT NULL, -- de ataque físico
-    ev_Def TINYINT NOT NULL, -- de defesa física
-    ev_Sp_Atk TINYINT NOT NULL, -- de ataque "magico"
-    ev_Sp_Def TINYINT NOT NULL, -- de defesa "magica"
-    ev_Spd TINYINT NOT NULL, -- de velocidade
+    ev_HP INT NOT NULL, -- de vida
+    ev_Atk INT NOT NULL, -- de ataque físico
+    ev_Def INT NOT NULL, -- de defesa física
+    ev_Sp_Atk INT NOT NULL, -- de ataque "magico"
+    ev_Sp_Def INT NOT NULL, -- de defesa "magica"
+    ev_Spd INT NOT NULL, -- de velocidade
 
     Especie_id_Especie INT NOT NULL, -- determina a especie do individuo
     Natureza_id_Natureza INT NOT NULL, -- determina a natureza do individuo, entre outras coisas, é importante pois a natureza pode aumentar, diminuir ou manter neutro alguns atributos

@@ -134,3 +134,115 @@ BEGIN
 END$$
 
 DELIMITER ;
+
+-- 6 validar IV de 0 a  (INSERT E UPDATE)
+
+DELIMITER $$
+
+-- Trigger para validar os IVs ao INSERIR um Pokémon
+CREATE TRIGGER trg_valida_iv_insert BEFORE INSERT ON individual
+FOR EACH ROW
+BEGIN
+    IF (NEW.iv_HP < 0 OR NEW.iv_HP > 31) OR
+       (NEW.iv_Atk < 0 OR NEW.iv_Atk > 31) OR
+       (NEW.iv_Def < 0 OR NEW.iv_Def > 31) OR
+       (NEW.iv_Sp_Atk < 0 OR NEW.iv_Sp_Atk > 31) OR
+       (NEW.iv_Sp_Def < 0 OR NEW.iv_Sp_Def > 31) OR
+       (NEW.iv_Spd < 0 OR NEW.iv_Spd > 31) THEN
+       
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erro: Todos os IVs (Individual Values) devem estar obrigatoriamente entre 0 e 31.';
+    END IF;
+END$$
+
+-- Trigger para validar os IVs ao ATUALIZAR um Pokémon
+CREATE TRIGGER trg_valida_iv_update BEFORE UPDATE ON individual
+FOR EACH ROW
+BEGIN
+    IF (NEW.iv_HP < 0 OR NEW.iv_HP > 31) OR
+       (NEW.iv_Atk < 0 OR NEW.iv_Atk > 31) OR
+       (NEW.iv_Def < 0 OR NEW.iv_Def > 31) OR
+       (NEW.iv_Sp_Atk < 0 OR NEW.iv_Sp_Atk > 31) OR
+       (NEW.iv_Sp_Def < 0 OR NEW.iv_Sp_Def > 31) OR
+       (NEW.iv_Spd < 0 OR NEW.iv_Spd > 31) THEN
+       
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erro: Todos os IVs (Individual Values) devem estar obrigatoriamente entre 0 e 31.';
+    END IF;
+END$$
+
+DELIMITER ;
+
+-- 7 Validar se o EV de um stat está na margem 0 a 252
+
+DELIMITER $$
+
+-- Trigger para validar os EVs ao INSERIR um Pokémon
+CREATE TRIGGER trg_valida_ev_insert BEFORE INSERT ON individual
+FOR EACH ROW
+BEGIN
+    IF (NEW.ev_HP < 0 OR NEW.ev_HP > 252) OR
+       (NEW.ev_Atk < 0 OR NEW.ev_Atk > 252) OR
+       (NEW.ev_Def < 0 OR NEW.ev_Def > 252) OR
+       (NEW.ev_Sp_Atk < 0 OR NEW.ev_Sp_Atk > 252) OR
+       (NEW.ev_Sp_Def < 0 OR NEW.ev_Sp_Def > 252) OR
+       (NEW.ev_Spd < 0 OR NEW.ev_Spd > 252) THEN
+       
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erro: Os EVs de cada atributo devem estar obrigatoriamente entre 0 e 252.';
+    END IF;
+END$$
+
+-- Trigger para validar os EVs ao ATUALIZAR um Pokémon
+CREATE TRIGGER trg_valida_ev_update BEFORE UPDATE ON individual
+FOR EACH ROW
+BEGIN
+    IF (NEW.ev_HP < 0 OR NEW.ev_HP > 252) OR
+       (NEW.ev_Atk < 0 OR NEW.ev_Atk > 252) OR
+       (NEW.ev_Def < 0 OR NEW.ev_Def > 252) OR
+       (NEW.ev_Sp_Atk < 0 OR NEW.ev_Sp_Atk > 252) OR
+       (NEW.ev_Sp_Def < 0 OR NEW.ev_Sp_Def > 252) OR
+       (NEW.ev_Spd < 0 OR NEW.ev_Spd > 252) THEN
+       
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erro: Os EVs de cada atributo devem estar obrigatoriamente entre 0 e 252.';
+    END IF;
+END$$
+
+DELIMITER ;
+
+--7 validar se a soma total dos EVs está na margem de 0 a 510
+
+DELIMITER $$
+
+-- Trigger para validar a soma dos EVs ao INSERIR
+CREATE TRIGGER trg_valida_ev_total_insert BEFORE INSERT ON individual
+FOR EACH ROW
+BEGIN
+    DECLARE soma_evs INT;
+    
+    -- Calcula a soma de todos os EV
+    SET soma_evs = NEW.ev_HP + NEW.ev_Atk + NEW.ev_Def + NEW.ev_Sp_Atk + NEW.ev_Sp_Def + NEW.ev_Spd;
+
+    IF soma_evs < 0 OR soma_evs > 510 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erro: A soma total dos EVs de um Pokémon não pode ultrapassar 510 pontos.';
+    END IF;
+END$$
+
+-- Trigger para validar a soma dos EVs ao ATUALIZAR
+CREATE TRIGGER trg_valida_ev_total_update BEFORE UPDATE ON individual
+FOR EACH ROW
+BEGIN
+    DECLARE soma_evs INT;
+    
+    -- Calcula a soma de todos os Effort Values
+    SET soma_evs = NEW.ev_HP + NEW.ev_Atk + NEW.ev_Def + NEW.ev_Sp_Atk + NEW.ev_Sp_Def + NEW.ev_Spd;
+    
+    IF soma_evs < 0 OR soma_evs > 510 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erro: A soma total dos EVs de um Pokémon não pode ultrapassar 510 pontos.';
+    END IF;
+END$$
+
+DELIMITER ;

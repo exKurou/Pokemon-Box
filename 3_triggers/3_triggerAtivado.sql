@@ -114,3 +114,60 @@ INSERT INTO Pokemon_has_Movimentos (Pokemon_idPokemon, Movimentos_id_Movimentos)
 -- VISUALIZAÇÃO DO DEPOIS
 -- Executa o SELECT novamente para comprovar que o banco barrou o 5º movimento
 SELECT * FROM Pokemon_has_Movimentos WHERE Pokemon_idPokemon = 53;
+
+-- Teste do trigger 6
+
+-- VISUALIZAÇÃO DO ANTES
+SELECT idPokemon, apelido, iv_HP, iv_Atk, iv_Def FROM individual;
+
+
+-- OPERAÇÕES QUE ATIVAM O TRIGGER
+
+-- Teste A: Tentativa de inserção com IV inválido(iv_HP igual a 32)
+INSERT INTO individual (apelido, genero, nivel, iv_HP, iv_Atk, iv_Def, iv_Sp_Atk, iv_Sp_Def, iv_Spd, ev_HP, ev_Atk, ev_Def, ev_Sp_Atk, ev_Sp_Def, ev_Spd, Especie_id_Especie, Natureza_id_Natureza, Pokeball_id_Pokeball, Ability_id_Ability)
+VALUES ('TestVI_Erro', 'M', 5, 32, 31, 31, 31, 31, 31, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1);
+
+
+-- Teste B: Inserção com todos os IVs válido
+INSERT INTO individual (apelido, genero, nivel, iv_HP, iv_Atk, iv_Def, iv_Sp_Atk, iv_Sp_Def, iv_Spd, ev_HP, ev_Atk, ev_Def, ev_Sp_Atk, ev_Sp_Def, ev_Spd, Especie_id_Especie, Natureza_id_Natureza, Pokeball_id_Pokeball, Ability_id_Ability)
+VALUES ('TestVI_Sucesso', 'F', 5, 31, 31, 31, 31, 31, 31, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1);
+
+
+--VISUALIZAÇÃO DO DEPOIS
+SELECT idPokemon, apelido, iv_HP, iv_Atk, iv_Def FROM individual WHERE apelido LIKE 'TestVI%';
+
+--Teste do trigger 7
+
+-- OPERAÇÕES QUE ATIVAM O TRIGGER
+
+-- Teste A: Tentativa de inserção com EV inválido
+INSERT INTO individual (apelido, genero, nivel, iv_HP, iv_Atk, iv_Def, iv_Sp_Atk, iv_Sp_Def, iv_Spd, ev_HP, ev_Atk, ev_Def, ev_Sp_Atk, ev_Sp_Def, ev_Spd, Especie_id_Especie, Natureza_id_Natureza, Pokeball_id_Pokeball, Ability_id_Ability)
+VALUES ('TestVII_Erro', 'M', 50, 31, 31, 31, 31, 31, 31, 255, 0, 0, 0, 0, 0, 1, 1, 1, 1);
+
+
+-- Teste B: Inserção com EVs válidos
+INSERT INTO individual (apelido, genero, nivel, iv_HP, iv_Atk, iv_Def, iv_Sp_Atk, iv_Sp_Def, iv_Spd, ev_HP, ev_Atk, ev_Def, ev_Sp_Atk, ev_Sp_Def, ev_Spd, Especie_id_Especie, Natureza_id_Natureza, Pokeball_id_Pokeball, Ability_id_Ability)
+VALUES ('TestVII_Sucesso', 'F', 50, 31, 31, 31, 31, 31, 31, 4, 252, 0, 0, 0, 252, 1, 1, 1, 1);
+
+-- VISUALIZAÇÃO DO DEPOIS
+-- Comprova que apenas o Pokémon 'TestEV_Sucesso' foi devidamente guardado
+SELECT idPokemon, apelido, ev_HP, ev_Atk FROM individual WHERE apelido LIKE 'TestVII%';
+
+--Teste do trigger 8
+
+-- OPERAÇÕES QUE ATIVAM O TRIGGER
+
+-- Teste A: Tentativa de inserção com Soma de EVs inválidas
+INSERT INTO individual (apelido, genero, nivel, iv_HP, iv_Atk, iv_Def, iv_Sp_Atk, iv_Sp_Def, iv_Spd, ev_HP, ev_Atk, ev_Def, ev_Sp_Atk, ev_Sp_Def, ev_Spd, Especie_id_Especie, Natureza_id_Natureza, Pokeball_id_Pokeball, Ability_id_Ability)
+VALUES ('TestSoma_Erro', 'M', 50, 31, 31, 31, 31, 31, 31, 252, 252, 0, 0, 0, 252, 1, 1, 1, 1);
+
+
+-- Teste B: Inserção com Soma de EVs válida
+INSERT INTO individual (apelido, genero, nivel, iv_HP, iv_Atk, iv_Def, iv_Sp_Atk, iv_Sp_Def, iv_Spd, ev_HP, ev_Atk, ev_Def, ev_Sp_Atk, ev_Sp_Def, ev_Spd, Especie_id_Especie, Natureza_id_Natureza, Pokeball_id_Pokeball, Ability_id_Ability)
+VALUES ('TestSoma_Sucesso', 'F', 50, 31, 31, 31, 31, 31, 31, 6, 252, 0, 0, 0, 252, 1, 1, 1, 1);
+
+
+-- VISUALIZAÇÃO DO DEPOIS
+SELECT idPokemon, apelido, (ev_HP + ev_Atk + ev_Def + ev_Sp_Atk + ev_Sp_Def + ev_Spd) AS total_evs 
+FROM individual 
+WHERE apelido LIKE 'TestSoma%';
