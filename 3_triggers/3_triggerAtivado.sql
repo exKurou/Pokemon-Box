@@ -171,3 +171,26 @@ VALUES ('TestSoma_Sucesso', 'F', 50, 31, 31, 31, 31, 31, 31, 6, 252, 0, 0, 0, 25
 SELECT idPokemon, apelido, (ev_HP + ev_Atk + ev_Def + ev_Sp_Atk + ev_Sp_Def + ev_Spd) AS total_evs 
 FROM individual 
 WHERE apelido LIKE 'TestSoma%';
+
+--Teste do trigger 9
+
+-- OPERAÇÕES QUE ATIVAM O TRIGGER
+INSERT INTO Especie_has_Tipagem (Especie_id_Especie, Tipagem_id_Tipagem) VALUES (185, 2);
+
+-- TENTATIVA DE INSERIR O 3º TIPO 
+INSERT INTO Especie_has_Tipagem (Especie_id_Especie, Tipagem_id_Tipagem) VALUES (185, 9);
+
+
+-- VISUALIZAÇÃO INTERMEDIÁRIA
+-- Comprova que apenas os 2 primeiros tipos entraram no banco
+SELECT * FROM Especie_has_Tipagem WHERE Especie_id_Especie = 185;
+
+
+-- OPERAÇÕES QUE ATIVAM O TRIGGER (MÍNIMO DE 1)
+DELETE FROM Especie_has_Tipagem WHERE Especie_id_Especie = 185 AND Tipagem_id_Tipagem = 2;
+
+DELETE FROM Especie_has_Tipagem WHERE Especie_id_Especie = 55 AND Tipagem_id_Tipagem = 9;
+
+
+-- VISUALIZAÇÃO DO DEPOIS
+SELECT * FROM Especie_has_Tipagem WHERE Especie_id_Especie = 55;

@@ -211,7 +211,7 @@ END$$
 
 DELIMITER ;
 
---7 validar se a soma total dos EVs está na margem de 0 a 510
+--8 validar se a soma total dos EVs está na margem de 0 a 510
 
 DELIMITER $$
 
@@ -246,3 +246,46 @@ BEGIN
 END$$
 
 DELIMITER ;
+
+--9 Validar Tipagem, mínimo uma tipagem, máximo duas
+
+DELIMITER $$
+
+-- Trigger para garantir o max de 2 tipos por espécie
+CREATE TRIGGER trg_limita_tipagem_max BEFORE INSERT ON Especie_has_Tipagem
+FOR EACH ROW
+BEGIN
+    DECLARE total_tipos INT;
+
+    -- Conta quantos tipos a espécie já possui
+    SELECT COUNT(*) INTO total_tipos
+    FROM Especie_has_Tipagem
+    WHERE Especie_id_Especie = NEW.Especie_id_Especie;
+
+    -- Se já tiver 2, impede a inserção do terceiro
+    IF total_tipos >= 2 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erro: Uma espécie de Pokémon pode ter no máximo 2 tipos associados.';
+    END IF;
+END$$
+
+-- Trigger para garantir o min de 1 tipo por espécie
+CREATE TRIGGER trg_limita_tipagem_min BEFORE DELETE ON Especie_has_Tipagem
+FOR EACH ROW
+BEGIN
+    DECLARE total_tipos INT;
+
+    -- Conta quantos tipos restam para essa espécie
+    SELECT COUNT(*) INTO total_tipos
+    FROM Especie_has_Tipagem
+    WHERE Especie_id_Especie = OLD.Especie_id_Especie;
+
+    -- Se restar apenas 1 tipo, impede que ele seja deletado
+    IF total_tipos <= 1 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erro: Operação cancelada. Uma espécie de Pokémon deve possuir obrigatoriamente no mínimo 1 tipo.';
+    END IF;
+END$$
+
+DELIMITER ;
+
