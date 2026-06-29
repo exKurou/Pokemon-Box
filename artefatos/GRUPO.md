@@ -2,8 +2,8 @@
 
 ## Integrantes do Grupo
 - Maressa Luiza dos Reis Machado - RGA: 202421901046
-- [Nome do Integrante 2] - RGA: [Inserir RGA]
-- João Marcelo Campos Zandona  - RGA: 202321901023
+- Sofia Elluf de Mendonça Chagas - RGA: 202321901041
+- João Marcelo Campos Zandona    - RGA: 202321901023
 
 ---
 
