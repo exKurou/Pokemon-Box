@@ -18,4 +18,3 @@ INSERT INTO Shape (nome_Shape) VALUES
 ('Two wings shape'),               -- ID 12
 ('Belly-crawling no-legs shape'),  -- ID 13
 ('Arm shape');                     -- ID 14
-
