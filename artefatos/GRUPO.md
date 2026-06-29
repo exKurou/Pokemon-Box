@@ -15,14 +15,14 @@ O contexto escolhido para o desenvolvimento deste banco de dados é um **Sistema
 
 Para que o banco de dados reflita com precisão as mecânicas do universo Pokémon, os seguintes requisitos e regras de negócio foram mapeados:
 
-1. **Dados de Espécie (Gerais):** O sistema deve catalogar cada espécie de Pokémon (ex: Pikachu, Charizard), registrando seu número na Pokédex, atributos base (Base HP, Attack, Defense, Sp. Attack, Sp. Defense, Speed), peso, altura, e características visuais/classificatórias (Cor, Formato/Shape e Categoria).
+1. **Dados de Espécie:** O sistema deve catalogar cada espécie de Pokémon (ex: Pikachu, Charizard), registrando seu número na Pokédex, atributos base (Base HP, Attack, Defense, Sp. Attack, Sp. Defense, Speed), peso, altura, e características visuais/classificatórias (Cor, Formato/Shape e Categoria).
 
-2. **Dados do Indivíduo (Pokémon Capturado):** O sistema precisa diferenciar a "Espécie" do "Indivíduo". Cada Pokémon capturado é uma entidade única, devendo armazenar seu apelido, gênero (M, F ou N), nível atual, status de raridade (Shiny), se está infectado com Pokérus, e seus atributos individuais numéricos gerados pelo jogo: IVs (Individual Values) e EVs (Effort Values) para cada um dos 6 status principais.
+2. **Dados do Indivíduo:** O sistema precisa diferenciar a "Espécie" do "Indivíduo". Cada Pokémon capturado é uma entidade única, devendo armazenar seu apelido, gênero (M, F ou N), nível atual, status de raridade (Shiny), se está infectado com Pokérus, e seus atributos individuais numéricos gerados pelo jogo: IVs (Individual Values) e EVs (Effort Values) para cada um dos 6 status principais.
 
 3. **Tipagem e Sistema de Eficácia:**
    Uma espécie pode ter uma ou duas tipagens (Fogo, Água, etc.). O banco deve ser capaz de relacionar essas tipagens para calcular a eficácia de dano (multiplicadores) entre tipos atacantes e defensores.
 
-4. **Movimentos (Ataques):**
+4. **Movimentos:**
    Deve haver um registro de todos os movimentos do jogo, incluindo poder, precisão, categoria (Físico, Especial, Status), tipo e a quantidade de vezes que pode ser usado (PP). O sistema possui uma restrição importante: enquanto uma *Espécie* pode aprender uma vasta lista de movimentos, um *Pokémon individual* pode estar equipado com apenas um número limitado de movimentos (geralmente até 4) em um dado momento.
 
 5. **Habilidades, Itens e Pokébolas:**
