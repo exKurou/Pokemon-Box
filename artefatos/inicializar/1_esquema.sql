@@ -25,10 +25,10 @@ CREATE TABLE IF NOT EXISTS Categoria (
     nome_Categoria VARCHAR(45) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS Habilidade (
-    id_Habilidade INT AUTO_INCREMENT PRIMARY KEY,
-    nome_Habilidade VARCHAR(45) NOT NULL,
-    descricao_Habilidade TEXT
+CREATE TABLE IF NOT EXISTS Ability (
+    id_Ability INT AUTO_INCREMENT PRIMARY KEY,
+    nome_Ability VARCHAR(45) NOT NULL,
+    descricao_Ability TEXT
 );
 
 CREATE TABLE IF NOT EXISTS Tipagem (
@@ -113,12 +113,12 @@ CREATE TABLE IF NOT EXISTS Movimentos (
 -- ===================================================================================
 
 -- Relacionamento N:M entre Especie e Habilidade
-CREATE TABLE IF NOT EXISTS Especie_has_Habilidade (
+CREATE TABLE IF NOT EXISTS Especie_has_Ability (
     Especie_id_Especie INT,
-    Habilidade_id_Habilidade INT,
-    PRIMARY KEY (Especie_id_Especie, Habilidade_id_Habilidade),
+    Ability_id_Ability INT,
+    PRIMARY KEY (Especie_id_Especie, Ability_id_Ability),
     FOREIGN KEY (Especie_id_Especie) REFERENCES Especie(id_Especie),
-    FOREIGN KEY (Habilidade_id_Habilidade) REFERENCES Habilidade(id_Habilidade)
+    FOREIGN KEY (Ability_id_Ability) REFERENCES Ability(id_Ability)
 );
 
 -- Relacionamento N:M entre Especie e Tipagem
