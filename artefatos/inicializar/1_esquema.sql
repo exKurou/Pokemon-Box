@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS Movimentos (
     categoria_Movimentos ENUM('Physical', 'Special', 'Status') NOT NULL, -- os movimentos possuem 3 categorias: Physical, Special, Status; Physical são os que realizam contato físico com o alvo, Special não realiza contato físico com o alvo e Status não causam dano diretamente, mas alteram as condições do combate
     acuracia_Movimentos TINYINT, -- chance de acerto base do movimento
     power_point_Movimentos TINYINT NOT NULL, -- quantidade de vezes que o movimento pode ser usado
-    power_Movimentos TINYINT, -- dano base do movimento, NULL no caso dos Status
+    power_Movimentos INT, -- dano base do movimento, NULL no caso dos Status
     efeito_Movimentos TEXT, -- o que ele faz além de causar dano, se causar dano
     Tipagem_id_Tipagem INT, -- todo movimento possui uma tipagem
 
@@ -119,6 +119,14 @@ CREATE TABLE IF NOT EXISTS Especie_has_Ability (
     PRIMARY KEY (Especie_id_Especie, Ability_id_Ability),
     FOREIGN KEY (Especie_id_Especie) REFERENCES Especie(id_Especie),
     FOREIGN KEY (Ability_id_Ability) REFERENCES Ability(id_Ability)
+);
+
+CREATE TABLE IF NOT EXISTS Especie_has_Egg_Group (
+    Especie_id_Especie INT,
+    Egg_Group_id_Egg_Group INT,
+    PRIMARY KEY (Especie_id_Especie, Egg_Group_id_Egg_Group),
+    FOREIGN KEY (Especie_id_Especie) REFERENCES Especie(id_Especie),
+    FOREIGN KEY (Egg_Group_id_Egg_Group) REFERENCES Egg_Group(id_Egg_Group)
 );
 
 -- Relacionamento N:M entre Especie e Tipagem
@@ -150,7 +158,7 @@ CREATE TABLE IF NOT EXISTS Evolution (
     FOREIGN KEY (proximo_estagio) REFERENCES Especie(id_Especie)
 );
 
-CREATE TABLE IF NOT EXISTS individual (
+CREATE TABLE IF NOT EXISTS Individual (
     
     idPokemon INT AUTO_INCREMENT PRIMARY KEY,
 
@@ -185,7 +193,7 @@ CREATE TABLE IF NOT EXISTS individual (
     FOREIGN KEY (Especie_id_Especie) REFERENCES Especie(id_Especie),
     FOREIGN KEY (Natureza_id_Natureza) REFERENCES Natureza(id_Natureza),
     FOREIGN KEY (Pokeball_id_Pokeball) REFERENCES Pokeball(id_Pokeball),
-    FOREIGN KEY (Held_Item_id_Item) REFERENCES Held_Item(id_Item)
+    FOREIGN KEY (Held_Item_id_Item) REFERENCES Held_Item(id_Item),
     FOREIGN KEY (Ability_id_Ability) REFERENCES Ability(id_Ability)
 );
 
@@ -194,6 +202,6 @@ CREATE TABLE IF NOT EXISTS Pokemon_has_Movimentos (
     Pokemon_idPokemon INT,
     Movimentos_id_Movimentos INT,
     PRIMARY KEY (Pokemon_idPokemon, Movimentos_id_Movimentos),
-    FOREIGN KEY (Pokemon_idPokemon) REFERENCES Pokemon(idPokemon),
+    FOREIGN KEY (Pokemon_idPokemon) REFERENCES Individual(idPokemon),
     FOREIGN KEY (Movimentos_id_Movimentos) REFERENCES Movimentos(id_Movimentos)
 );

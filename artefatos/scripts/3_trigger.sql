@@ -3,7 +3,7 @@
 DELIMITER $$
 
 -- Trigger para validação antes de INSERIR um novo Pokémon
-CREATE TRIGGER trg_valida_nivel_insert BEFORE INSERT ON individual
+CREATE TRIGGER trg_valida_nivel_insert BEFORE INSERT ON Individual
 FOR EACH ROW
 BEGIN
     IF NEW.nivel < 1 OR NEW.nivel > 100 THEN
@@ -13,7 +13,7 @@ BEGIN
 END$$
 
 -- Trigger para validação antes de ATUALIZAR um Pokémon existente
-CREATE TRIGGER trg_valida_nivel_update BEFORE UPDATE ON individual
+CREATE TRIGGER trg_valida_nivel_update BEFORE UPDATE ON Individual
 FOR EACH ROW
 BEGIN
     IF NEW.nivel < 1 OR NEW.nivel > 100 THEN
@@ -29,7 +29,7 @@ DELIMITER ;
 
 DELIMITER $$
 
-CREATE TRIGGER trg_limita_habilidades_especie BEFORE INSERT ON Especie_has_Habilidade
+CREATE TRIGGER trg_limita_habilidades_especie BEFORE INSERT ON Especie_has_Ability
 FOR EACH ROW
 BEGIN
     DECLARE total_habilidades INT;
@@ -52,7 +52,7 @@ DELIMITER ;
 
 DELIMITER $$
 
-CREATE TRIGGER trg_valida_habilidade_individual_insert BEFORE INSERT ON individual
+CREATE TRIGGER trg_valida_habilidade_Individual_insert BEFORE INSERT ON Individual
 FOR EACH ROW
 BEGIN
     IF NOT EXISTS (
@@ -65,7 +65,7 @@ BEGIN
     END IF;
 END$$
 
-CREATE TRIGGER trg_valida_habilidade_individual_update BEFORE UPDATE ON individual
+CREATE TRIGGER trg_valida_habilidade_Individual_update BEFORE UPDATE ON Individual
 FOR EACH ROW
 BEGIN
     IF NEW.Ability_id_Ability <> OLD.Ability_id_Ability OR NEW.Especie_id_Especie <> OLD.Especie_id_Especie THEN
@@ -91,9 +91,9 @@ FOR EACH ROW
 BEGIN
     DECLARE id_da_especie INT;
 
-    -- 1. Busca a espécie do Pokémon individual que está tentando aprender o movimento
+    -- 1. Busca a espécie do Pokémon Individual que está tentando aprender o movimento
     SELECT Especie_id_Especie INTO id_da_especie
-    FROM individual
+    FROM Individual
     WHERE idPokemon = NEW.Pokemon_idPokemon;
 
     -- 2. Verifica se a combinação (Especie, Movimento) existe no catálogo da espécie
@@ -127,7 +127,7 @@ BEGIN
     WHERE Especie_id_Especie = NEW.Especie_id_Especie;
 
     -- Se já existirem 4, impede o cadastro do quinto
-    IF total_movimentos >= 4 THEN
+    IF total_movimentos > 4 THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Erro: Uma espécie de Pokémon pode ter no máximo 4 movimentos cadastrados.';
     END IF;
@@ -140,7 +140,7 @@ DELIMITER ;
 DELIMITER $$
 
 -- Trigger para validar os IVs ao INSERIR um Pokémon
-CREATE TRIGGER trg_valida_iv_insert BEFORE INSERT ON individual
+CREATE TRIGGER trg_valida_iv_insert BEFORE INSERT ON Individual
 FOR EACH ROW
 BEGIN
     IF (NEW.iv_HP < 0 OR NEW.iv_HP > 31) OR
@@ -156,7 +156,7 @@ BEGIN
 END$$
 
 -- Trigger para validar os IVs ao ATUALIZAR um Pokémon
-CREATE TRIGGER trg_valida_iv_update BEFORE UPDATE ON individual
+CREATE TRIGGER trg_valida_iv_update BEFORE UPDATE ON Individual
 FOR EACH ROW
 BEGIN
     IF (NEW.iv_HP < 0 OR NEW.iv_HP > 31) OR
@@ -178,7 +178,7 @@ DELIMITER ;
 DELIMITER $$
 
 -- Trigger para validar os EVs ao INSERIR um Pokémon
-CREATE TRIGGER trg_valida_ev_insert BEFORE INSERT ON individual
+CREATE TRIGGER trg_valida_ev_insert BEFORE INSERT ON Individual
 FOR EACH ROW
 BEGIN
     IF (NEW.ev_HP < 0 OR NEW.ev_HP > 252) OR
@@ -194,7 +194,7 @@ BEGIN
 END$$
 
 -- Trigger para validar os EVs ao ATUALIZAR um Pokémon
-CREATE TRIGGER trg_valida_ev_update BEFORE UPDATE ON individual
+CREATE TRIGGER trg_valida_ev_update BEFORE UPDATE ON Individual
 FOR EACH ROW
 BEGIN
     IF (NEW.ev_HP < 0 OR NEW.ev_HP > 252) OR
@@ -216,7 +216,7 @@ DELIMITER ;
 DELIMITER $$
 
 -- Trigger para validar a soma dos EVs ao INSERIR
-CREATE TRIGGER trg_valida_ev_total_insert BEFORE INSERT ON individual
+CREATE TRIGGER trg_valida_ev_total_insert BEFORE INSERT ON Individual
 FOR EACH ROW
 BEGIN
     DECLARE soma_evs INT;
@@ -231,7 +231,7 @@ BEGIN
 END$$
 
 -- Trigger para validar a soma dos EVs ao ATUALIZAR
-CREATE TRIGGER trg_valida_ev_total_update BEFORE UPDATE ON individual
+CREATE TRIGGER trg_valida_ev_total_update BEFORE UPDATE ON Individual
 FOR EACH ROW
 BEGIN
     DECLARE soma_evs INT;
@@ -263,7 +263,7 @@ BEGIN
     WHERE Especie_id_Especie = NEW.Especie_id_Especie;
 
     -- Se já tiver 2, impede a inserção do terceiro
-    IF total_tipos >= 2 THEN
+    IF total_tipos > 2 THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Erro: Uma espécie de Pokémon pode ter no máximo 2 tipos associados.';
     END IF;
@@ -281,7 +281,7 @@ BEGIN
     WHERE Especie_id_Especie = OLD.Especie_id_Especie;
 
     -- Se restar apenas 1 tipo, impede que ele seja deletado
-    IF total_tipos <= 1 THEN
+    IF total_tipos < 1 THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Erro: Operação cancelada. Uma espécie de Pokémon deve possuir obrigatoriamente no mínimo 1 tipo.';
     END IF;

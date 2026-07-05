@@ -120,7 +120,7 @@ INSERT INTO Categoria (nome_Categoria) VALUES
 ('Licking Pokémon'),        -- ID: 69
 ('Poison Gas Pokémon'),     -- ID: 70
 ('Spikes Pokémon'),         -- ID: 71
-('Vine Pokémon');           -- ID: 72
+('Vine Pokémon'),           -- ID: 72
 ('Parent Pokémon'),           -- ID: 73
 ('Dragon Pokémon'),           -- ID: 74
 ('Goldfish Pokémon'),         -- ID: 75
@@ -153,7 +153,7 @@ INSERT INTO Categoria (nome_Categoria) VALUES
 ('New Species Pokémon');      -- ID: 102
 
 -- Povoamento de Habilidades/Abilities
-INSERT INTO Habilidade (nome_Habilidade, descricao_Habilidade) VALUES
+INSERT INTO Ability (nome_Ability, descricao_Ability) VALUES
 ('Overgrow', 'Aumenta o poder de ataques do tipo Planta em 50% quando o HP está abaixo de 1/3.'), -- ID 1
 ('Chlorophyll', 'Dobra a velocidade do Pokémon sob luz solar intensa.'), -- ID 2
 ('Blaze', 'Aumenta o poder de ataques do tipo Fogo em 50% quando o HP está abaixo de 1/3.'), -- ID 3
@@ -193,7 +193,7 @@ INSERT INTO Habilidade (nome_Habilidade, descricao_Habilidade) VALUES
 ('Flash Fire', 'Concede imunidade a movimentos do tipo Fogo e aumenta o poder dos próprios movimentos de Fogo em 50%.'), -- ID 37
 ('Drought', 'Invoca luz solar intensa por 5 turnos assim que o Pokémon entra na batalha.'), -- ID 38
 ('Snow Warning', 'Invoca granizo ou neve por 5 turnos assim que o Pokémon entra na batalha.'), -- ID 39
-('Competitive', 'Aumenta o Ataque Especial em dois estágios se algum de seus atributos for reduzido pelo oponente.'); -- ID 40
+('Competitive', 'Aumenta o Ataque Especial em dois estágios se algum de seus atributos for reduzido pelo oponente.'), -- ID 40
 ('Inner Focus', 'Impede que o Pokémon recue (flinch) e o torna imune à habilidade Intimidate.'), -- ID 41
 ('Infiltrator', 'Ignora os efeitos de Reflect, Light Screen, Safeguard e Substitute do oponente.'), -- ID 42
 ('Stench', 'Garante 10% de chance de fazer o oponente recuar ao causar dano com ataques.'), -- ID 43
@@ -1051,7 +1051,7 @@ INSERT INTO Especie (
 ('Vulpix', 6, 5, 21, 37, 38, 41, 40, 50, 65, 65, 9.9, 0.6),         -- ID 42
 ('Vulpix-AF', 9, 5, 21, 37, 38, 41, 40, 50, 65, 65, 9.9, 0.6),      -- ID 43
 ('Ninetales', 3, 5, 21, 38, 73, 76, 75, 81, 100, 100, 19.9, 1.1),   -- ID 44
-('Ninetales-AF', 2, 5, 21, 38, 73, 67, 75, 81, 100, 109, 19.9, 1.1);-- ID 45
+('Ninetales-AF', 2, 5, 21, 38, 73, 67, 75, 81, 100, 109, 19.9, 1.1),-- ID 45
 
 -- Linha Evolutiva: Jigglypuff
 ('Jigglypuff', 10, 11, 22, 39, 115, 45, 20, 45, 25, 20, 5.5, 0.5),      -- ID 46
@@ -1311,7 +1311,7 @@ INSERT INTO Especie (
 
 -- Lendários Finais de Kanto
 ('Mewtwo', 7, 11, 101, 150, 106, 110, 90, 154, 90, 130, 122.0, 2.0),    -- ID 184
-('Mew', 10, 10, 102, 151, 100, 100, 100, 100, 100, 100, 4.0, 0.4);      -- ID 185
+('Mew', 10, 10, 102, 151, 100, 100, 100, 100, 100, 100, 4.0, 0.4),      -- ID 185
 
 -- Outras formas do Tauros de Paldea que faltou
 ('Tauros-PF-BB', 5, 5, 85, 128, 75, 110, 105, 30, 70, 100, 115.0, 1.4), -- ID 186
@@ -1384,7 +1384,7 @@ INSERT INTO Especie_has_Egg_Group (Especie_id_Especie, Egg_Group_id_Egg_Group) V
 (61, 9), (62, 9), (63, 9), (64, 9), (65, 9),
 
 -- Psyduck, Golduck (Water 1 / Field)
-(66, 3), (66, 9), (67, 3), (67, 9);
+(66, 3), (66, 9), (67, 3), (67, 9),
 
 -- Mankey, Primeape (Field)
 (68, 9), (69, 9),
@@ -1435,7 +1435,7 @@ INSERT INTO Especie_has_Egg_Group (Especie_id_Especie, Egg_Group_id_Egg_Group) V
 (114, 4), (115, 4),
 
 -- Gastly, Haunter, Gengar (Amorphous)
-(116, 8), (117, 8), (118, 8);
+(116, 8), (117, 8), (118, 8),
 
 -- Onix (Mineral)
 (119, 6),
@@ -1543,7 +1543,7 @@ INSERT INTO Especie_has_Egg_Group (Especie_id_Especie, Egg_Group_id_Egg_Group) V
 (184, 15), (185, 15);
 
 -- Povoamento de Especie has Habilidade
-INSERT INTO Especie_has_habilidade (Especie_id_Especie, Habilidade_id_Habilidade) 
+INSERT INTO Especie_has_Ability (Especie_id_Especie, Ability_id_Ability) 
 VALUES
 -- Bulbasaur (ID 1), Ivysaur (ID 2), Venusaur (ID 3)
 (1, 1), (1, 2),
@@ -1772,11 +1772,10 @@ VALUES
 
 -- Hitmonlee (ID 134), Hitmonchan (ID 135)
 (134, 15), (134, 100), (134, 22),
-(135, 41), (135, 102), (135, 41), -- Inner Focus repete
+(135, 41), (135, 102),
 
 -- Lickitung (ID 136)
-(136,  screen_cleaner_nao_existe_entao_usa_outros ), -- Mapeamento para as habilidades do Lickitung:
-(136,  breezy_ou_antiguts_nao_tem ), (136, 76), (136, 77), (136, 19),
+(136, 77), (136, 76), (136, 57),
 
 -- Koffing (ID 137), Weezing (ID 138), Weezing-GF (ID 139)
 (137, 90), (137, 103),
@@ -2007,7 +2006,7 @@ INSERT INTO Especie_has_Tipagem (Especie_id_Especie, Tipagem_id_Tipagem) VALUES
 (70, 2),
 (71, 2), (71, 11),
 (72, 2),
-(73, 2), (73, 11);
+(73, 2), (73, 11),
 
 -- Poliwag, Poliwhirl, Poliwrath
 (74, 4),
@@ -2171,7 +2170,7 @@ INSERT INTO Especie_has_Tipagem (Especie_id_Especie, Tipagem_id_Tipagem) VALUES
 (158, 1),
 (159, 3), -- Combat Breed
 (186, 3), (186, 2), -- Blaze Breed
-(187, 3), (187, 4); -- Aqua Breed
+(187, 3), (187, 4, -- Aqua Breed
 
 -- Magikarp, Gyarados
 (160, 4),
@@ -2226,7 +2225,7 @@ INSERT INTO Especie_has_Tipagem (Especie_id_Especie, Tipagem_id_Tipagem) VALUES
 (185, 10);
 
 -- Povoamento de Especie has Moves
-INSERT INTO Especie_has_Moves (Especie_id_Especie, Movimentos_id_Movimentos) VALUES
+INSERT INTO Especie_has_Movimentos (Especie_id_Especie, Movimentos_id_Movimentos) VALUES
 
 -- Bulbasaur (1), Ivysaur (2), Venusaur (3)
 (1, 33), (1, 39), (1, 22), (1, 71), (1, 73), (1, 77), (1, 78), (1, 79), (1, 75), (1, 76),
@@ -2281,7 +2280,7 @@ INSERT INTO Especie_has_Moves (Especie_id_Especie, Movimentos_id_Movimentos) VAL
 (30, 33), (30, 28), (30, 91),
 (31, 33), (31, 28), (31, 91),
 (32, 33), (32, 28), (32, 91), (32, 89),
-(33, 33), (33, 28), (33, 91), (33, 89);
+(33, 33), (33, 28), (33, 91), (33, 89),
 
 -- Nidoran F (34), Nidorina (35), Nidoqueen (36)
 (34, 33), (34, 39), (34, 40), (34, 51),
@@ -2339,7 +2338,7 @@ INSERT INTO Especie_has_Moves (Especie_id_Especie, Movimentos_id_Movimentos) VAL
 
 -- Psyduck (66), Golduck (67)
 (66, 33), (66, 55), (66, 93),
-(67, 33), (67, 55), (67, 93), (67, 57);
+(67, 33), (67, 55), (67, 93), (67, 57),
 
 -- Mankey (68), Primeape (69)
 (68, 2), (68, 67), (68, 69), (68, 70), (68, 98),
@@ -2393,7 +2392,7 @@ INSERT INTO Especie_has_Moves (Especie_id_Especie, Movimentos_id_Movimentos) VAL
 (98, 33), (98, 93), (98, 55),
 (99, 33), (99, 93), (99, 40),
 (100, 33), (100, 93), (100, 55), (100, 94),
-(101, 33), (101, 93), (101, 40), (101, 94);
+(101, 33), (101, 93), (101, 40), (101, 94),
 
 -- Magnemite (102), Magneton (103)
 (102, 84), (102, 85), (102, 86),
@@ -2463,7 +2462,7 @@ INSERT INTO Especie_has_Moves (Especie_id_Especie, Movimentos_id_Movimentos) VAL
 -- Koffing (137), Weezing (138), Weezing-GF (139)
 (137, 45), (137, 51),
 (138, 45), (138, 51), (138, 89),
-(139, 45), (139, 51), (139, 89);
+(139, 45), (139, 51), (139, 89),
 
 -- Rhyhorn (140), Rhydon (141)
 (140, 33), (140, 34), (140, 89),
@@ -2711,7 +2710,7 @@ INSERT INTO Evolution (estagio_atual, proximo_estagio, evolution_method) VALUES
 (182, 183, 'Atingir o nível 55');                             -- Dragonair -> Dragonite
 
 -- Povoamento de Individuo/Individual
-INSERT INTO individual (
+INSERT INTO Individual (
     apelido, genero, pokerus, nivel, shiny, 
     iv_HP, iv_Atk, iv_Def, iv_Sp_Atk, iv_Sp_Def, iv_Spd, 
     ev_HP, ev_Atk, ev_Def, ev_Sp_Atk, ev_Sp_Def, ev_Spd, 
@@ -2810,7 +2809,7 @@ INSERT INTO individual (
 ('GravelAF', 'M', 0, 31, 0, 25, 31, 31, 15, 18, 17, 0, 60, 60, 0, 0, 0, 91, 9, 13, NULL, 23),
 ('Golem', 'M', 0, 52, 0, 31, 31, 31, 18, 25, 22, 252, 252, 4, 0, 0, 0, 92, 9, 20, NULL, 26),
 ('GolemAF', 'M', 0, 53, 0, 31, 31, 31, 19, 24, 21, 252, 252, 4, 0, 0, 0, 93, 9, 13, NULL, 24),
-('Cavalo', 'F', 0, 15, 0, 24, 28, 19, 22, 21, 29, 0, 30, 0, 0, 0, 20, 94, 23, 4, NULL, activate_run_away_or_flash_fire_example_id_here_1), 
+('Cavalo', 'F', 0, 15, 0, 24, 28, 19, 22, 21, 29, 0, 30, 0, 0, 0, 20, 94, 23, 4, NULL, 8),
 ('PonyGF', 'F', 0, 14, 1, 25, 26, 20, 24, 24, 31, 0, 0, 0, 0, 0, 40, 95, 22, 11, NULL, 14),
 ('Flash', 'M', 0, 42, 0, 29, 31, 24, 25, 25, 31, 4, 252, 0, 0, 0, 252, 96, 23, 2, NULL, 37),
 ('RapidashG', 'F', 0, 44, 0, 28, 31, 25, 26, 26, 31, 4, 252, 0, 0, 0, 252, 97, 23, 11, NULL, 14),
@@ -3044,7 +3043,7 @@ INSERT INTO Pokemon_has_Movimentos (Pokemon_idPokemon, Movimentos_id_Movimentos)
 -- 68. Mankey (Niv 11) - 2 movs
 (68, 10), (68, 67), 
 -- 69. Macaco (Niv 38) - 4 movs
-(69, 2, (69, 67), (69, 69), (69, 37), 
+(69, 2), (69, 67), (69, 69), (69, 37), 
 -- 70. Dog (Niv 12) - 2 movs
 (70, 44), (70, 52), 
 -- 71. DogHisui (Niv 13) - 2 movs

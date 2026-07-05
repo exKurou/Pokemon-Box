@@ -16,6 +16,14 @@ CREATE TABLE IF NOT EXISTS Especie_has_Tipagem (
     FOREIGN KEY (Tipagem_id_Tipagem) REFERENCES Tipagem(id_Tipagem)
 );
 
+CREATE TABLE IF NOT EXISTS Especie_has_Egg_Group (
+    Especie_id_Especie INT,
+    Egg_Group_id_Egg_Group INT,
+    PRIMARY KEY (Especie_id_Especie, Egg_Group_id_Egg_Group),
+    FOREIGN KEY (Especie_id_Especie) REFERENCES Especie(id_Especie),
+    FOREIGN KEY (Egg_Group_id_Egg_Group) REFERENCES Egg_Group(id_Egg_Group)
+);
+
 -- Relacionamento N:M entre Especie e Movimentos (Quais movimentos a espécie APRENDE)
 CREATE TABLE IF NOT EXISTS Especie_has_Movimentos (
     Especie_id_Especie INT,
