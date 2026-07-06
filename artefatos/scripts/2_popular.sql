@@ -1793,7 +1793,7 @@ VALUES
 (143, 2), (143, 107), (143, 78),
 
 -- Kangaskhan (ID 144)
-(144, 82), (144, 41), (144, 41), -- Scrappy era ID 81
+(144, 82), (144, 41), -- Scrappy era ID 81
 
 -- Horsea (ID 145), Seadra (ID 146)
 (145, 58), (145, 13), (145, 6),
@@ -2170,7 +2170,7 @@ INSERT INTO Especie_has_Tipagem (Especie_id_Especie, Tipagem_id_Tipagem) VALUES
 (158, 1),
 (159, 3), -- Combat Breed
 (186, 3), (186, 2), -- Blaze Breed
-(187, 3), (187, 4, -- Aqua Breed
+(187, 3), (187, 4), -- Aqua Breed
 
 -- Magikarp, Gyarados
 (160, 4),
@@ -2905,7 +2905,7 @@ INSERT INTO Individual (
 ('TaurosPalA', 'M', 0, 45, 0, 30, 31, 31, 12, 24, 30, 0, 252, 4, 0, 0, 252, 187, 23, 11, NULL, 21);
 
 -- Povoamento de Individual has Movimentos
-INSERT INTO Pokemon_has_Movimentos (Pokemon_idPokemon, Movimentos_id_Movimentos) VALUES
+INSERT INTO Individual_has_Movimentos (Individual_idIndividual, Movimentos_id_Movimentos) VALUES
 -- 1. Bulba (Niv 5) - 2 movs
 (1, 33), (1, 45), 
 -- 2. Ivy (Niv 18) - 3 movs
