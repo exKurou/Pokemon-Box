@@ -29,7 +29,7 @@ GROUP BY
 
 CREATE OR REPLACE VIEW v_pokemon_treinador AS
 SELECT 
-    i.idPokemon AS `ID`,
+    i.idIndividual AS `ID`,
     -- Se o apelido for NULO ou vazio, exibe o nome da Espécie, caso contrário exibe o apelido
     CASE 
         WHEN i.apelido IS NULL OR i.apelido = '' THEN e.nome_Especie 
@@ -47,7 +47,7 @@ INNER JOIN Natureza n ON i.Natureza_id_Natureza = n.id_Natureza;
 
 CREATE OR REPLACE VIEW v_atributos_reais AS
 SELECT 
-    i.idPokemon AS `ID`,
+    i.idIndividual AS `ID`,
     CASE 
         WHEN i.apelido IS NULL OR i.apelido = '' THEN e.nome_Especie 
         ELSE i.apelido 
@@ -79,7 +79,7 @@ INNER JOIN Especie e ON i.Especie_id_Especie = e.id_Especie;
 
 CREATE OR REPLACE VIEW v_resumo_competitivo AS
 SELECT 
-    i.idPokemon AS `ID`,
+    i.idIndividual AS `ID`,
     CASE 
         WHEN i.apelido IS NULL OR i.apelido = '' THEN e.nome_Especie 
         ELSE i.apelido 
@@ -102,7 +102,7 @@ WHERE (i.iv_HP = 31 AND i.iv_Atk = 31 AND i.iv_Def = 31 AND i.iv_Sp_Atk = 31 AND
 
 CREATE OR REPLACE VIEW v_pokemon_por_especie AS
 SELECT 
-    i.idPokemon AS `ID`,
+    i.idIndividual AS `ID`,
     CASE 
         WHEN i.apelido IS NULL OR i.apelido = '' THEN e.nome_Especie 
         ELSE i.apelido 
@@ -118,7 +118,7 @@ INNER JOIN Especie e ON i.Especie_id_Especie = e.id_Especie;
 
 CREATE OR REPLACE VIEW v_fraquezas_pokemon AS
 SELECT 
-    i.idPokemon AS `ID_Pokemon`,
+    i.idIndividual AS `ID_Pokemon`,
     CASE 
         WHEN i.apelido IS NULL OR i.apelido = '' THEN e.nome_Especie 
         ELSE i.apelido 
