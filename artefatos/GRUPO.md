@@ -11,7 +11,7 @@
 
 O contexto escolhido para o desenvolvimento deste banco de dados é um **Sistema de Armazenamento de Pokémon (Pokémon Box)**. O objetivo principal do sistema é gerenciar e catalogar tanto as informações universais das espécies de Pokémon (funcionando como uma Pokédex) quanto os dados específicos e únicos de cada Pokémon capturado por um treinador. 
 
-A criação deste banco de dados atende a um pedido e projeto pessoal de *Rose, presidente do conglomerado empresarial **Macro Cosmos*. O sistema tem como objetivo principal garantir total soberania, privacidade e segurança no controle de espécimes, dados de pesquisa e recursos estratégicos associados, operando de forma totalmente isolada das redes públicas e corporativas padrão.
+A criação deste banco de dados atende a um pedido e projeto pessoal de Rose, presidente do conglomerado empresarial Macro Cosmos. O sistema tem como objetivo principal garantir total soberania, privacidade e segurança no controle de espécimes, dados de pesquisa e recursos estratégicos associados, operando de forma totalmente isolada das redes públicas e corporativas padrão.
 
 ### Principais Requisitos e Restrições do Sistema:
 
